@@ -33,24 +33,6 @@
     "og": "fotos/runner-pro-negro/og-1796168632572.jpg"
   },
   {
-    "id": "street-air-gris",
-    "nombre": "Street Air Gris/Rojo",
-    "talles": [
-      40,
-      41,
-      42,
-      43,
-      44,
-      45
-    ],
-    "descripcion": "Cámara de aire visible, ideal para uso diario.",
-    "fotos": [
-      "fotos/street-air-gris-1.svg",
-      "fotos/street-air-gris-2.svg"
-    ],
-    "activo": true
-  },
-  {
     "id": "court-retro-azul",
     "nombre": "Court Retro Azul",
     "talles": [
