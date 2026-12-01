@@ -1,0 +1,92 @@
+[
+  {
+    "id": "runner-pro-negro",
+    "nombre": "Runner Pro Negro",
+    "talles": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "descripcion": "Zapatilla running con capellada de malla respirable y suela de EVA.\nVenta por curva o por talle suelto.",
+    "fotos": [
+      "fotos/runner-pro-negro-1.svg",
+      "fotos/runner-pro-negro-2.svg",
+      "fotos/runner-pro-negro-3.svg"
+    ],
+    "activo": true
+  },
+  {
+    "id": "urban-classic-blanca",
+    "nombre": "Urban Classic Blanca",
+    "talles": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "descripcion": "Clásica urbana de cuero sintético, suela de goma cosida.",
+    "fotos": [
+      "fotos/urban-classic-blanca-1.svg",
+      "fotos/urban-classic-blanca-2.svg"
+    ],
+    "activo": true
+  },
+  {
+    "id": "street-air-gris",
+    "nombre": "Street Air Gris/Rojo",
+    "talles": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "descripcion": "Cámara de aire visible, ideal para uso diario.",
+    "fotos": [
+      "fotos/street-air-gris-1.svg",
+      "fotos/street-air-gris-2.svg"
+    ],
+    "activo": true
+  },
+  {
+    "id": "court-retro-azul",
+    "nombre": "Court Retro Azul",
+    "talles": [
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "descripcion": "Estilo retro de básquet, caña media.",
+    "fotos": [
+      "fotos/court-retro-azul-1.svg",
+      "fotos/court-retro-azul-2.svg"
+    ],
+    "activo": true
+  },
+  {
+    "id": "trail-max-verde",
+    "nombre": "Trail Max Verde",
+    "talles": [
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "descripcion": "Suela con tacos para terreno irregular, puntera reforzada.",
+    "fotos": [
+      "fotos/trail-max-verde-1.svg",
+      "fotos/trail-max-verde-2.svg"
+    ],
+    "activo": true
+  }
+]
