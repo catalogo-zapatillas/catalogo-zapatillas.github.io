@@ -1,4 +1,13 @@
-# Catálogo de zapatillas — cómo publicarlo (gratis)
+# Catálogo de zapatillas
+
+- **Catálogo (clientes):** https://catalogo-zapatillas.github.io/
+- **Panel de administrador:** https://catalogo-zapatillas.github.io/admin.html
+- **Repositorio:** https://github.com/catalogo-zapatillas/catalogo-zapatillas.github.io
+
+Datos para conectar el panel: usuario/organización `catalogo-zapatillas`,
+repositorio `catalogo-zapatillas.github.io`, rama `main`.
+
+> Las secciones de abajo explican cómo se publicó, por si alguna vez hay que rehacerlo.
 
 ## Archivos
 

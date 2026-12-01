@@ -120,12 +120,13 @@ h2{font-size:20px;margin-bottom:6px}
     <p class="lead">Esto se hace una sola vez en cada celular o computadora. Los datos quedan guardados solo en este dispositivo.</p>
     <ol class="steps">
       <li>En GitHub entrá a <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+      <li>En <b>Resource owner</b> elegí la organización <b>catalogo-zapatillas</b> (no tu usuario).</li>
       <li>En <b>Repository access</b> elegí <b>Only select repositories</b> y marcá el repositorio del catálogo.</li>
       <li>En <b>Permissions → Repository permissions → Contents</b> elegí <b>Read and write</b>.</li>
       <li>Elegí la expiración más larga, generá la clave y pegala acá abajo.</li>
     </ol>
     <form id="f-setup">
-      <label class="field"><span>Usuario de GitHub</span><input type="text" name="owner" required autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <label class="field"><span>Usuario u organización de GitHub</span><input type="text" name="owner" required autocapitalize="off" autocomplete="off" spellcheck="false"></label>
       <label class="field"><span>Nombre del repositorio</span><input type="text" name="repo" required autocapitalize="off" autocomplete="off" spellcheck="false"><small>Ej.: catalogo</small></label>
       <label class="field"><span>Rama</span><input type="text" name="branch" value="main" required autocapitalize="off" autocomplete="off" spellcheck="false"></label>
       <label class="field"><span>Clave de acceso (token)</span><input type="password" name="token" required autocomplete="off" placeholder="github_pat_..."></label>
