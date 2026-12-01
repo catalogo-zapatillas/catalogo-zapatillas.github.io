@@ -1,5 +1,19 @@
 [
   {
+    "id": "nike-9jsmh",
+    "nombre": "Nike",
+    "talles": [
+      36,
+      40,
+      43
+    ],
+    "descripcion": "Tu cu",
+    "fotos": [
+      "fotos/nike-9jsmh/1796163798185-1.jpg"
+    ],
+    "activo": true
+  },
+  {
     "id": "runner-pro-negro",
     "nombre": "Runner Pro Negro",
     "talles": [
