@@ -33,23 +33,6 @@
     "og": "fotos/runner-pro-negro/og-1796168632572.jpg"
   },
   {
-    "id": "court-retro-azul",
-    "nombre": "Court Retro Azul",
-    "talles": [
-      37,
-      38,
-      39,
-      40,
-      41
-    ],
-    "descripcion": "Estilo retro de básquet, caña media.",
-    "fotos": [
-      "fotos/court-retro-azul-1.svg",
-      "fotos/court-retro-azul-2.svg"
-    ],
-    "activo": true
-  },
-  {
     "id": "trail-max-verde",
     "nombre": "Trail Max Verde",
     "talles": [
