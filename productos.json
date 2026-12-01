@@ -11,7 +11,8 @@
     "fotos": [
       "fotos/nike-9jsmh/1796163798185-1.jpg"
     ],
-    "activo": true
+    "activo": true,
+    "og": "fotos/nike-9jsmh/og-1796168632572.jpg"
   },
   {
     "id": "runner-pro-negro",
@@ -28,7 +29,8 @@
     "fotos": [
       "fotos/runner-pro-negro/1796163708517-1.jpg"
     ],
-    "activo": true
+    "activo": true,
+    "og": "fotos/runner-pro-negro/og-1796168632572.jpg"
   },
   {
     "id": "urban-classic-blanca",

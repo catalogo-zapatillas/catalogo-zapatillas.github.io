@@ -302,6 +302,48 @@ async function commitChange(build) {
 const jsonFile = (path, data) => ({ path, content: JSON.stringify(data, null, 2) + "\n" });
 const usedPaths = list => new Set(list.flatMap(p => p.fotos || []));
 
+/* ---------- página de cada producto (vista previa en WhatsApp) ----------
+   WhatsApp no ejecuta JavaScript: lee las etiquetas og:* de p/<id>.html
+   para mostrar la foto. Esa página redirige al catálogo al abrirla. */
+const siteBase = () => /\.github\.io$/i.test(S.repo)
+  ? `https://${S.repo.toLowerCase()}/`
+  : `https://${S.owner.toLowerCase()}.github.io/${S.repo}/`;
+const pagePath = id => `p/${id}.html`;
+function productPage(prod) {
+  const dest = "../?producto=" + encodeURIComponent(prod.id);
+  const imgPath = prod.og || (prod.fotos || [])[0] || "";
+  const image = imgPath ? siteBase() + imgPath.split("/").map(encodeURIComponent).join("/") : "";
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(prod.nombre)}</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(prod.nombre)}">
+<meta property="og:description" content="Talles: ${esc((prod.talles || []).join(" - "))}">
+${image ? `<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">` : ""}
+<meta http-equiv="refresh" content="0;url=${esc(dest)}">
+<script>location.replace(${JSON.stringify(dest)});<\/script>
+</head>
+<body><a href="${esc(dest)}">Ver zapatilla</a></body>
+</html>
+`;
+}
+// Miniatura chica (600x600) de la portada: WhatsApp no muestra imágenes pesadas
+async function makeThumb(src) {
+  const img = await loadImage(src, true);
+  const S2 = 600, side = Math.min(img.naturalWidth, img.naturalHeight);
+  const c = document.createElement("canvas"); c.width = c.height = S2;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, S2, S2);
+  ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, S2, S2);
+  return c.toDataURL("image/jpeg", 0.8).split(",")[1];
+}
+
 /* ---------- inicio ---------- */
 function detectRepo() {
   const h = location.hostname;
@@ -415,7 +457,8 @@ $("#list").addEventListener("click", async e => {
       PRODUCTS = await commitChange(async head => {
         const list = (await readJSON("productos.json", head)).filter(y => y.id !== p.id);
         const used = usedPaths(list);
-        const deletes = (p.fotos || []).filter(f => f.startsWith("fotos/") && !used.has(f));
+        const deletes = [...(p.fotos || []), p.og].filter(f => f && f.startsWith("fotos/") && !used.has(f));
+        deletes.push(pagePath(p.id));
         return { files: [jsonFile("productos.json", list)], deletes, message: "Eliminar: " + p.nombre, result: list };
       });
       busy(); renderList(); toast("Producto eliminado.", "ok");
@@ -478,8 +521,13 @@ $("#photos").addEventListener("click", e => {
   renderPhotos();
 });
 
-function loadImage(src) {
-  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("No se pudo leer la imagen")); i.src = src; });
+function loadImage(src, cors) {
+  return new Promise((res, rej) => {
+    const i = new Image();
+    if (cors && !/^(data|blob):/.test(src)) i.crossOrigin = "anonymous";
+    i.onload = () => res(i); i.onerror = () => rej(new Error("No se pudo leer la imagen"));
+    i.src = src;
+  });
 }
 // Achica la foto (máx. 1600 px, JPG) para que cargue rápido y ocupe poco
 async function processPhoto(file) {
@@ -546,7 +594,7 @@ $("#ed-save").onclick = async () => {
       x.sha = await uploadBlob(x.base64);
       x.path = `fotos/${id}/${stamp}-${n}.jpg`;
     }
-    // 2) guardar el producto (un solo commit con fotos + productos.json)
+    // 2) miniatura para la vista previa de WhatsApp
     busy("Guardando producto…");
     const prod = {
       id, nombre,
@@ -555,14 +603,29 @@ $("#ed-save").onclick = async () => {
       fotos: draft.fotos.map(x => x.path),
       activo: f.activo.checked
     };
+    const extra = [];
+    const oldOg = draft.original && draft.original.og;
+    const portada = draft.fotos[0];
+    const portadaCambio = !draft.original || (draft.original.fotos || [])[0] !== portada.path || !oldOg;
+    if (portadaCambio) {
+      try {
+        const thumb = await makeThumb(portada.preview || rawUrl(portada.path));
+        prod.og = `fotos/${id}/og-${stamp}.jpg`;
+        extra.push({ path: prod.og, sha: await uploadBlob(thumb) });
+      } catch (_) { /* si falla, la vista previa usa la foto de portada */ }
+    } else prod.og = oldOg;
+    extra.push({ path: pagePath(id), content: productPage(prod) });
+
+    // 3) guardar todo en un solo commit (fotos + página + productos.json)
     const quitadas = draft.original ? (draft.original.fotos || []).filter(p => !prod.fotos.includes(p)) : [];
+    if (oldOg && oldOg !== prod.og) quitadas.push(oldOg);
     PRODUCTS = await commitChange(async head => {
       const list = await readJSON("productos.json", head);
       const i = list.findIndex(y => y.id === id);
       if (i >= 0) list[i] = prod; else list.unshift(prod);
       const used = usedPaths(list);
       return {
-        files: [...nuevas.map(x => ({ path: x.path, sha: x.sha })), jsonFile("productos.json", list)],
+        files: [...nuevas.map(x => ({ path: x.path, sha: x.sha })), ...extra, jsonFile("productos.json", list)],
         deletes: quitadas.filter(p => p.startsWith("fotos/") && !used.has(p)),
         message: (draft.isNew ? "Nuevo producto: " : "Editar: ") + nombre,
         result: list
