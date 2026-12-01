@@ -367,7 +367,8 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
 
 /* ---------- lista de productos ---------- */
 function renderList() {
-  const q = slug($("#q").value || "").replace(/-/g, " ").trim();
+  const texto = ($("#q").value || "").trim();
+  const q = texto ? slug(texto).replace(/-/g, " ") : "";
   const list = PRODUCTS.filter(p => !q || slug(p.nombre).replace(/-/g, " ").includes(q));
   $("#list").innerHTML = list.length ? list.map(p => `
     <div class="item">
