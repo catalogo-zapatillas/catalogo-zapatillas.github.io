@@ -33,25 +33,6 @@
     "og": "fotos/runner-pro-negro/og-1796168632572.jpg"
   },
   {
-    "id": "urban-classic-blanca",
-    "nombre": "Urban Classic Blanca",
-    "talles": [
-      36,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42
-    ],
-    "descripcion": "Clásica urbana de cuero sintético, suela de goma cosida.",
-    "fotos": [
-      "fotos/urban-classic-blanca-1.svg",
-      "fotos/urban-classic-blanca-2.svg"
-    ],
-    "activo": true
-  },
-  {
     "id": "street-air-gris",
     "nombre": "Street Air Gris/Rojo",
     "talles": [
