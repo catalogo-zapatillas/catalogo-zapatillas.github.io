@@ -31,22 +31,5 @@
     ],
     "activo": true,
     "og": "fotos/runner-pro-negro/og-1796168632572.jpg"
-  },
-  {
-    "id": "trail-max-verde",
-    "nombre": "Trail Max Verde",
-    "talles": [
-      41,
-      42,
-      43,
-      44,
-      45
-    ],
-    "descripcion": "Suela con tacos para terreno irregular, puntera reforzada.",
-    "fotos": [
-      "fotos/trail-max-verde-1.svg",
-      "fotos/trail-max-verde-2.svg"
-    ],
-    "activo": true
   }
 ]
