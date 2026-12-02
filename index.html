@@ -48,9 +48,6 @@ main{flex:1;padding-bottom:96px}
 
 /* ---------- Secciones ---------- */
 .section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:24px 0 12px}
-.hero{text-align:center;padding:28px 0 4px}
-.hero h1{font-size:22px;font-weight:800}
-.hero p{color:var(--muted);font-size:14px;margin-top:4px}
 
 /* ---------- Talles ---------- */
 .sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -139,7 +136,6 @@ main{flex:1;padding-bottom:96px}
 }
 @media (min-width:960px){
   .grid{grid-template-columns:repeat(4,1fr);gap:20px}
-  .hero h1{font-size:28px}
   .logo{font-size:24px}
   .header .wrap{height:70px}
   .detail{grid-template-columns:1.1fr 1fr;gap:28px;margin-top:24px}
@@ -384,7 +380,6 @@ main{flex:1;padding-bottom:96px}
     if (state.talle) chips += '<a class="chip" href="?">Talle ' + state.talle + ' EUR <b>×</b></a>';
 
     app.innerHTML =
-      (!state.talle ? '<section class="hero"><h1>Catálogo mayorista</h1><p>Elegí tu talle</p></section>' : '') +
       '<h2 class="section-title">Talles</h2>' + sizesHTML() +
       '<div class="filterbar">' + chips + '<span class="count">' + list.length + ' producto' + (list.length === 1 ? '' : 's') + '</span></div>' +
       (list.length
