@@ -34,7 +34,14 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-main{flex:1;padding-bottom:96px}
+main{flex:1;padding-bottom:96px;position:relative;z-index:1}
+
+/* ---------- Fondo: corona (marca de agua fija) ----------
+   --fondo-opacidad: 0 = invisible, 1 = negro total */
+:root{--fondo-opacidad:.08}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url("fondo.png") center 55% / min(85vw, 560px) auto no-repeat;
+  opacity:var(--fondo-opacidad)}
 
 /* ---------- Header ---------- */
 .header{background:var(--brand);color:var(--brand-text);position:sticky;top:0;z-index:20}
