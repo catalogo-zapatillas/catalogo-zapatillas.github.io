@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel · Zapatillas Importadas</title>
+<title>Panel · Catálogo Zapatillas</title>
 <style>
 :root{
   --bg:#f5f5f5; --surface:#fff; --text:#111; --muted:#6b6b6b; --line:#e4e4e4;
@@ -56,6 +56,11 @@ h2{font-size:20px;margin-bottom:6px}
 /* lista */
 .bar{display:flex;gap:8px;margin-bottom:12px}
 .bar input{flex:1}
+.fsizes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
+.fsizes button{height:40px;padding:0 4px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:14px}
+@media (min-width:640px){.fsizes{grid-template-columns:repeat(11,1fr)}}
+.fsizes button.on{background:var(--brand);color:var(--brand-text);border-color:var(--brand)}
+.fcount{font-size:13px;color:var(--muted);margin-bottom:10px}
 .list{display:grid;gap:10px}
 .item{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px}
 .item img{width:72px;height:72px;border-radius:var(--radius-sm);object-fit:cover;background:var(--bg);flex:0 0 72px}
@@ -107,7 +112,7 @@ h2{font-size:20px;margin-bottom:6px}
 
 <header class="top">
   <div class="wrap">
-    <div class="logo">panel · zapatillas <span>importadas</span></div>
+    <div class="logo">panel · catálogo <span>zapatillas</span></div>
     <a href="./" target="_blank" id="lnk-cat" hidden>Ver catálogo</a>
     <button id="btn-out" hidden>Salir</button>
   </div>
@@ -148,6 +153,8 @@ h2{font-size:20px;margin-bottom:6px}
       <input type="search" id="q" placeholder="Buscar producto…">
       <button class="btn btn-pri" id="btn-new">+ Nuevo</button>
     </div>
+    <div class="fsizes" id="fsizes"></div>
+    <p class="fcount" id="fcount"></p>
     <div class="list" id="list"></div>
   </section>
 
@@ -408,10 +415,26 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
 });
 
 /* ---------- lista de productos ---------- */
+let filtroTalle = null;   // talle elegido en el filtro (null = todos)
+function renderSizeFilter() {
+  const talles = [...new Set([...(CFG.talles || []), ...PRODUCTS.flatMap(p => p.talles || [])].map(Number))].sort((a, b) => a - b);
+  $("#fsizes").innerHTML = `<button data-ft="" class="${filtroTalle === null ? "on" : ""}">Todos</button>` +
+    talles.map(t => `<button data-ft="${t}" class="${filtroTalle === t ? "on" : ""}">${t}</button>`).join("");
+}
+$("#fsizes").addEventListener("click", e => {
+  const b = e.target.closest("[data-ft]"); if (!b) return;
+  const t = b.dataset.ft ? +b.dataset.ft : null;
+  filtroTalle = filtroTalle === t ? null : t;   // tocar el mismo talle de nuevo = ver todos
+  renderList();
+});
 function renderList() {
+  renderSizeFilter();
   const texto = ($("#q").value || "").trim();
   const q = texto ? slug(texto).replace(/-/g, " ") : "";
-  const list = PRODUCTS.filter(p => !q || slug(p.nombre).replace(/-/g, " ").includes(q));
+  const list = PRODUCTS.filter(p =>
+    (!q || slug(p.nombre).replace(/-/g, " ").includes(q)) &&
+    (filtroTalle === null || (p.talles || []).map(Number).includes(filtroTalle)));
+  $("#fcount").textContent = list.length + " zapatilla" + (list.length === 1 ? "" : "s") + (filtroTalle !== null ? " en talle " + filtroTalle : "");
   $("#list").innerHTML = list.length ? list.map(p => `
     <div class="item">
       <img src="${esc(p.fotos && p.fotos[0] ? rawUrl(p.fotos[0]) : "")}" alt="" loading="lazy">
@@ -426,7 +449,7 @@ function renderList() {
         <button data-act="del" data-id="${esc(p.id)}" style="color:var(--danger)">Eliminar</button>
       </div>
     </div>`).join("")
-    : `<div class="empty">${PRODUCTS.length ? "No hay productos con esa búsqueda." : "Todavía no cargaste productos.<br>Tocá <b>+ Nuevo</b> para empezar."}</div>`;
+    : `<div class="empty">${PRODUCTS.length ? (filtroTalle !== null ? "No hay zapatillas en talle " + filtroTalle + "." : "No hay productos con esa búsqueda.") : "Todavía no cargaste productos.<br>Tocá <b>+ Nuevo</b> para empezar."}</div>`;
 }
 $("#q").addEventListener("input", renderList);
 $("#btn-new").onclick = () => openEditor(null);
